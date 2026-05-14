@@ -18,8 +18,7 @@ sudo apt install -y libeigen3-dev liborocos-kdl-dev
 
 # 当前工程 python_wheel 使用 --no-build-isolation，
 # 需要在“你实际用于构建的 Python 环境”里预先安装以下包
-python3 -m pip install --upgrade pip setuptools wheel build
-python3 -m pip install pybind11 pybind11_stubgen
+pip3 install setuptools wheel build pybind11 pybind11_stubgen
 ```
 
 ### Windows
@@ -44,8 +43,7 @@ python3 -m pip install pybind11 pybind11_stubgen
 安装 Python 打包相关组件：
 
 ```bash
-python3 -m pip install --upgrade pip setuptools wheel build
-python3 -m pip install pybind11 pybind11_stubgen
+pip install setuptools wheel build pybind11 pybind11_stubgen
 ```
 
 Windows + vcpkg 构建时，`CMAKE_TOOLCHAIN_FILE` 参数是必填项：
@@ -78,7 +76,7 @@ cmake -S . -B build \
 
 cmake --build build --target python_wheel
 
-python3 -m pip install --force-reinstall dist/elite_cs_sdk-*.whl
+pip3 install --force-reinstall dist/elite_cs_sdk-*.whl
 ```
 
 ### 方案 B：弱网/离线方式（推荐 CI 或内网）
@@ -97,7 +95,7 @@ cmake -S . -B build \
 
 cmake --build build --target python_wheel
 
-python3 -m pip install --force-reinstall dist/elite_cs_sdk-*.whl
+pip3 install --force-reinstall dist/elite_cs_sdk-*.whl
 ```
 
 ### Windows 参考命令
@@ -115,7 +113,7 @@ cmake -S . -B build \
 
 cmake --build build --config Release --target python_wheel
 
-python -m pip install --force-reinstall dist/elite_cs_sdk-*.whl
+pip install --force-reinstall dist/elite_cs_sdk-*.whl
 ```
 
 ## 说明

@@ -18,8 +18,7 @@ sudo apt install -y libeigen3-dev liborocos-kdl-dev
 
 # The python_wheel target uses --no-build-isolation.
 # Install these packages in the same Python environment used for build.
-python3 -m pip install --upgrade pip setuptools wheel build
-python3 -m pip install pybind11 pybind11_stubgen
+pip3 install setuptools wheel build pybind11 pybind11_stubgen
 ```
 
 ### Windows
@@ -44,8 +43,7 @@ Optional: if full boost has already been installed via vcpkg, it is recommended 
 Install Python packaging dependencies:
 
 ```bash
-python3 -m pip install --upgrade pip setuptools wheel build
-python3 -m pip install pybind11 pybind11_stubgen
+pip install setuptools wheel build pybind11 pybind11_stubgen
 ```
 
 For Windows + vcpkg builds, `CMAKE_TOOLCHAIN_FILE` is required:
@@ -78,7 +76,7 @@ cmake -S . -B build \
 
 cmake --build build --target python_wheel
 
-python3 -m pip install --force-reinstall dist/elite_cs_sdk-*.whl
+pip3 install --force-reinstall dist/elite_cs_sdk-*.whl
 ```
 
 ### Option B: Weak-network / offline flow
@@ -97,7 +95,7 @@ cmake -S . -B build \
 
 cmake --build build --target python_wheel
 
-python3 -m pip install --force-reinstall dist/elite_cs_sdk-*.whl
+pip3 install --force-reinstall dist/elite_cs_sdk-*.whl
 ```
 
 ### Windows reference commands
@@ -115,7 +113,7 @@ cmake -S . -B build \
 
 cmake --build build --config Release --target python_wheel
 
-python -m pip install --force-reinstall dist/elite_cs_sdk-*.whl
+pip install --force-reinstall dist/elite_cs_sdk-*.whl
 ```
 
 ## Notes
