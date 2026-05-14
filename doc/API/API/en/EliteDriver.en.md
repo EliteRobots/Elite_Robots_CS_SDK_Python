@@ -106,13 +106,18 @@ One way to control the robot is to send all the waypoints to the robot at once. 
 ```python
 def writeTrajectoryPoint(positions : list, time : float, blend_radius: float, cartesian: bool) -> bool
 ```
+```python
+def writeTrajectoryPoint(positions : list, blend_radius: float, cartesian: bool, speed: float, acceleration: float) -> bool
+```
 - ***Function***
 Writes a trajectory waypoint to a specific socket.
 - ***Parameters***
     - positions: The waypoint.
-    - time: The time to reach the waypoint.
+    - time: The time to reach the waypoint (only for the overload with `time`).
     - blend_radius: The transition radius between two waypoints.
     - cartesian: If the sent point is Cartesian, it is True. If it is joint-based, it is false.
+    - speed: Joint speed for movej or TCP speed for movel (only for the overload with `speed`).
+    - acceleration: Joint acceleration for movej or TCP acceleration for movel (only for the overload with `acceleration`).
 - ***Return Value***: Returns true if the instruction is sent successfully, and false if it fails.
 
 ---

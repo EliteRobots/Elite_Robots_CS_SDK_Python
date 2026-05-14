@@ -117,6 +117,9 @@ def setTrajectoryResultCallback(cb: Callable[[TrajectoryMotionResult]])
 ```python
 def writeTrajectoryPoint(positions : list, time : float, blend_radius: float, cartesian: bool) -> bool
 ```
+```python
+def writeTrajectoryPoint(positions : list, blend_radius: float, cartesian: bool, speed: float, acceleration: float) -> bool
+```
 - ***功能***
 
     向专门的socket写入轨迹路点。
@@ -124,11 +127,15 @@ def writeTrajectoryPoint(positions : list, time : float, blend_radius: float, ca
 - ***参数***
     - positions：路点
     
-    - time：到达路点的时间
+    - time：到达路点的时间（仅用于带 time 的重载）
     
     - blend_radius：两个路点的转接半径
 
     - cartesian：如果发送的点是笛卡尔的，则为true，如果是基于关节的，则为false
+
+    - speed：movej 的关节速度或 movel 的 TCP 速度（仅用于带 speed 的重载）
+
+    - acceleration：movej 的关节加速度或 movel 的 TCP 加速度（仅用于带 acceleration 的重载）
 
 - ***返回值***：指令发送成功返回 true，失败返回 false。
 
