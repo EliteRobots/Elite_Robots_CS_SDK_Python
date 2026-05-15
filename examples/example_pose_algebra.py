@@ -10,7 +10,7 @@ This script mirrors the flow of the C++ pose_algebra_example:
 Usage:
     python examples/example_pose_algebra.py
     python examples/example_pose_algebra.py --plugin-class ELITE::ElitePoseAlgebra
-    python examples/example_pose_algebra.py --plugin-path /abs/path/to/libelite_pose_algebra.so
+    python examples/example_pose_algebra.py --plugin-class ELITE::ElitePoseAlgebra --plugin-path /abs/path/to/libelite_pose_algebra.so
 """
 
 import argparse

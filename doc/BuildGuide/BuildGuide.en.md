@@ -142,5 +142,5 @@ python3 examples/example_pose_algebra.py
 
 # Optional
 python3 examples/example_pose_algebra.py --plugin-class ELITE::ElitePoseAlgebra
-python3 examples/example_pose_algebra.py --plugin-path /absolute/path/to/libelite_pose_algebra.so
+python3 examples/example_pose_algebra.py --plugin-class ELITE::ElitePoseAlgebra --plugin-path /absolute/path/to/libelite_pose_algebra.so
 ```
