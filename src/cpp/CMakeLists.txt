@@ -134,6 +134,26 @@ if(TARGET elite_kdl_kinematics)
   target_compile_definitions(elite_cs_sdk_python PRIVATE ELITE_PY_BIND_KDL_KINEMATICS_PLUGIN=1)
 endif()
 
+set(ELITE_POSE_ALGEBRA_PLUGIN_INCLUDE_DIR
+  "${ELITE_CS_SDK_REPO_ABS}/plugin/PoseAlgebra/ElitePoseAlgebra/include"
+)
+
+if(TARGET elite_pose_algebra)
+  target_include_directories(elite_cs_sdk_python PRIVATE "${ELITE_POSE_ALGEBRA_PLUGIN_INCLUDE_DIR}")
+  target_link_libraries(elite_cs_sdk_python PRIVATE elite_pose_algebra)
+  target_compile_definitions(elite_cs_sdk_python PRIVATE ELITE_PY_BIND_ELITE_POSE_ALGEBRA_PLUGIN=1)
+endif()
+
+set(ELITE_EIGEN_POSE_ALGEBRA_PLUGIN_INCLUDE_DIR
+  "${ELITE_CS_SDK_REPO_ABS}/plugin/PoseAlgebra/EigenPoseAlgebra/include"
+)
+
+if(TARGET elite_eigen_pose_algebra)
+  target_include_directories(elite_cs_sdk_python PRIVATE "${ELITE_EIGEN_POSE_ALGEBRA_PLUGIN_INCLUDE_DIR}")
+  target_link_libraries(elite_cs_sdk_python PRIVATE elite_eigen_pose_algebra)
+  target_compile_definitions(elite_cs_sdk_python PRIVATE ELITE_PY_BIND_EIGEN_POSE_ALGEBRA_PLUGIN=1)
+endif()
+
 add_dependencies(elite_cs_sdk_python ${ELITE_SDK_SHARED_TARGET})
 
 # Configure suffix and RPATH for supported platforms.

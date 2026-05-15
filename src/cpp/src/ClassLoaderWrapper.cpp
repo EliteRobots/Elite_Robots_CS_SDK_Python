@@ -10,6 +10,13 @@
 #define ELITE_PY_HAS_CLASS_LOADER 0
 #endif
 
+#if __has_include(<Elite/PoseAlgebraBase.hpp>)
+#include <Elite/PoseAlgebraBase.hpp>
+#define ELITE_PY_HAS_POSE_ALGEBRA_BASE 1
+#else
+#define ELITE_PY_HAS_POSE_ALGEBRA_BASE 0
+#endif
+
 namespace py = pybind11;
 
 void bindClassLoader(py::module_& m) {
@@ -59,7 +66,32 @@ void bindClassLoader(py::module_& m) {
 
 				Returns:
 					KinematicsBase: Created instance, or None if failed.
-			)doc");
+			)doc")
+#if ELITE_PY_HAS_POSE_ALGEBRA_BASE
+		.def(
+			"createPoseAlgebraInstance",
+			[](ClassLoader& self, const std::string& derived_class_name) -> PoseAlgebraBaseSharedPtr {
+				auto instance = self.createUniqueInstance<PoseAlgebraBase>(derived_class_name);
+				if (!instance) {
+					return nullptr;
+				}
+				return PoseAlgebraBaseSharedPtr(std::move(instance));
+			},
+			py::arg("derived_class_name"),
+			R"doc(
+				Create an instance by class name, using PoseAlgebraBase as the base type.
+
+				This is equivalent to C++:
+					createUniqueInstance<PoseAlgebraBase>(derived_class_name)
+
+				Args:
+					derived_class_name (str): Registered class name.
+
+				Returns:
+					PoseAlgebraBase: Created instance, or None if failed.
+			)doc")
+#endif
+		;
 #else
 	(void)m;
 #endif
