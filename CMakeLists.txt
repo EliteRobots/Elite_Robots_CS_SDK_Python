@@ -27,6 +27,22 @@ if(TARGET elite_kdl_kinematics)
     )
 endif()
 
+if(TARGET elite_pose_algebra)
+    list(APPEND ELITE_PLUGIN_COPY_COMMANDS
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        $<TARGET_FILE:elite_pose_algebra>
+        ${PKG_BUILD_DIR}/package/elite_cs_sdk/$<TARGET_FILE_NAME:elite_pose_algebra>
+    )
+endif()
+
+if(TARGET elite_eigen_pose_algebra)
+    list(APPEND ELITE_PLUGIN_COPY_COMMANDS
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        $<TARGET_FILE:elite_eigen_pose_algebra>
+        ${PKG_BUILD_DIR}/package/elite_cs_sdk/$<TARGET_FILE_NAME:elite_eigen_pose_algebra>
+    )
+endif()
+
 if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
     add_custom_command(TARGET copy_python_requirements POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E remove_directory ${PKG_BUILD_DIR}

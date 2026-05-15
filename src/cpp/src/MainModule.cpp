@@ -9,6 +9,7 @@
 #include "LogWrapper.hpp"
 #include "PrimaryPackageWrapper.hpp"
 #include "PrimaryPortInterfaceWrapper.hpp"
+#include "PoseAlgebraWrapper.hpp"
 #include "RemoteUpgradeWrapper.hpp"
 #include "RobotConfPackageWrapper.hpp"
 #include "RobotExceptionWrapper.hpp"
@@ -82,6 +83,7 @@ PYBIND11_MODULE(elite_cs_sdk_python, m) {
     bindRobotException(m);
     bindPrimaryPortInterface(m);
     bindKinematics(m);
+    bindPoseAlgebra(m);
     bindClassLoader(m);
     bindEliteDriver(m);
     bindPrimaryPackage(m);

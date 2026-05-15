@@ -72,7 +72,8 @@ cd <clone of this repository>
 
 cmake -S . -B build \
 	-DELITE_CS_SDK_REPO=<local path of Elite_Robots_CS_SDK> \
-	-DELITE_COMPILE_KIN_PLUGIN=ON
+	-DELITE_COMPILE_KIN_PLUGIN=ON \
+	-DELITE_COMPILE_POSE_ALG_PLUGIN=ON
 
 cmake --build build --target python_wheel
 
@@ -91,6 +92,7 @@ cmake -S . -B build \
 	-DFETCHCONTENT_SOURCE_DIR_PYBIND11=<local pybind11 source dir> \
 	-DFETCHCONTENT_UPDATES_DISCONNECTED=ON \
 	-DELITE_COMPILE_KIN_PLUGIN=ON \
+	-DELITE_COMPILE_POSE_ALG_PLUGIN=ON \
 	-DPython3_EXECUTABLE=$(which python3)
 
 cmake --build build --target python_wheel
@@ -109,6 +111,7 @@ cd <clone of this repository>
 cmake -S . -B build \
 	-DELITE_CS_SDK_REPO=<local path of Elite_Robots_CS_SDK> \
 	-DELITE_COMPILE_KIN_PLUGIN=ON \
+	-DELITE_COMPILE_POSE_ALG_PLUGIN=ON \
 	-DCMAKE_TOOLCHAIN_FILE=<your vcpkg path>/scripts/buildsystems/vcpkg.cmake
 
 cmake --build build --config Release --target python_wheel
@@ -122,9 +125,22 @@ pip install --force-reinstall dist/elite_cs_sdk-*.whl
 - Elite_Robots_CS_SDK is no longer fetched by CMake; download it manually in advance.
 - `python_wheel` triggers extension build, `.pyi` generation, and wheel packaging.
 - With kinematics plugin enabled, `libelite_kdl_kinematics` is copied into package directory during wheel packaging.
+- With pose algebra plugin enabled, `libelite_pose_algebra` and `libelite_eigen_pose_algebra` are copied into package directory during wheel packaging.
 - For Windows + vcpkg builds, you must add `-DCMAKE_TOOLCHAIN_FILE=<your vcpkg path>/scripts/buildsystems/vcpkg.cmake`.
 - To verify only extension build without packaging, run:
 
 ```bash
 cmake --build build -j1 --target elite_cs_sdk_python
+```
+
+## Run examples
+
+After wheel installation, run:
+
+```bash
+python3 examples/example_pose_algebra.py
+
+# Optional
+python3 examples/example_pose_algebra.py --plugin-class ELITE::ElitePoseAlgebra
+python3 examples/example_pose_algebra.py --plugin-path /absolute/path/to/libelite_pose_algebra.so
 ```

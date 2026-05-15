@@ -23,3 +23,5 @@ Applicable SDK version: ***v1.2.0***
 - [RTUtils](./RTUtils.en.md)
 
 - [Kinematics](./Kinematics.en.md)
+
+- [Pose Algebra](./PoseAlgebra.en.md)

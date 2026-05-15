@@ -72,7 +72,8 @@ cd <clone of this repository>
 
 cmake -S . -B build \
 	-DELITE_CS_SDK_REPO=<Elite_Robots_CS_SDK 本地路径> \
-	-DELITE_COMPILE_KIN_PLUGIN=ON
+	-DELITE_COMPILE_KIN_PLUGIN=ON \
+	-DELITE_COMPILE_POSE_ALG_PLUGIN=ON
 
 cmake --build build --target python_wheel
 
@@ -91,6 +92,7 @@ cmake -S . -B build \
 	-DFETCHCONTENT_SOURCE_DIR_PYBIND11=<本地 pybind11 源码目录> \
 	-DFETCHCONTENT_UPDATES_DISCONNECTED=ON \
 	-DELITE_COMPILE_KIN_PLUGIN=ON \
+	-DELITE_COMPILE_POSE_ALG_PLUGIN=ON \
 	-DPython3_EXECUTABLE=$(which python3)
 
 cmake --build build --target python_wheel
@@ -109,6 +111,7 @@ cd <clone of this repository>
 cmake -S . -B build \
 	-DELITE_CS_SDK_REPO=<Elite_Robots_CS_SDK 本地路径> \
 	-DELITE_COMPILE_KIN_PLUGIN=ON \
+	-DELITE_COMPILE_POSE_ALG_PLUGIN=ON \
 	-DCMAKE_TOOLCHAIN_FILE=<your vcpkg path>/scripts/buildsystems/vcpkg.cmake
 
 cmake --build build --config Release --target python_wheel
@@ -122,9 +125,22 @@ pip install --force-reinstall dist/elite_cs_sdk-*.whl
 - Elite_Robots_CS_SDK 不再由 CMake 自动拉取，需提前手动下载。
 - `python_wheel` 目标会自动触发扩展编译、`.pyi` 生成和 wheel 打包。
 - 运动学插件开启后，wheel 打包阶段会自动复制 `libelite_kdl_kinematics` 到包目录。
+- 位姿代数插件开启后，wheel 打包阶段会自动复制 `libelite_pose_algebra` 和 `libelite_eigen_pose_algebra` 到包目录。
 - Windows + vcpkg 构建时，必须添加 `-DCMAKE_TOOLCHAIN_FILE=<your vcpkg path>/scripts/buildsystems/vcpkg.cmake`。
 - 如果只想验证扩展编译，不打包 wheel，可执行：
 
 ```bash
 cmake --build build -j1 --target elite_cs_sdk_python
+```
+
+## 运行示例
+
+安装 wheel 后可运行：
+
+```bash
+python3 examples/example_pose_algebra.py
+
+# 可选参数
+python3 examples/example_pose_algebra.py --plugin-class ELITE::ElitePoseAlgebra
+python3 examples/example_pose_algebra.py --plugin-path /absolute/path/to/libelite_pose_algebra.so
 ```
