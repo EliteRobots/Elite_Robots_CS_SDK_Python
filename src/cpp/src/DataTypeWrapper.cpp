@@ -108,14 +108,14 @@ void bindDataTypes(py::module_& m) {
         .export_values();
 
     py::enum_<ForceMode>(m, "ForceMode", py::arithmetic())
-        .value("FIX", ForceMode::FIX, "The force frame is the force reference frame.")
         .value("POINT", ForceMode::POINT,
                "The Y-axis in the force frame points from the TCP"
                "origin of the robot to the origin of the force reference frame.")
+        .value("FIX", ForceMode::FIX, "The force frame is the force reference frame.")
         .value("MOTION", ForceMode::MOTION,
                "The X-axis in the force frame is the projection of the TCP motion direction"
                "vector in the X-Y plane belonging to the force reference frame.")
-        .value("TCP", ForceMode::TCP, "The force frame is the TCP frame.")
+        .value("TCP_FIX", ForceMode::TCP_FIX, "The force frame is the TCP frame.")
         .export_values();
 
     py::enum_<FreedriveAction>(m, "FreedriveAction", py::arithmetic())

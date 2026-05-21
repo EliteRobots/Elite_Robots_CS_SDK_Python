@@ -106,8 +106,7 @@ static void bindEliteDriverClass(py::module_& m) {
                     cb (Callable[[TrajectoryMotionResult], None]): Callback function that will be triggered in the event of finishing
             )doc")
         .def("writeTrajectoryPoint",
-             static_cast<bool (EliteDriver::*)(const vector6d_t&, float, float, bool)>(
-                 &EliteDriver::writeTrajectoryPoint),
+             static_cast<bool (EliteDriver::*)(const vector6d_t&, float, float, bool)>(&EliteDriver::writeTrajectoryPoint),
              py::arg("positions"), py::arg("time"), py::arg("blend_radius"), py::arg("cartesian"),
              R"doc(
                 Writes a trajectory point onto the dedicated socket.
@@ -121,8 +120,7 @@ static void bindEliteDriverClass(py::module_& m) {
                     bool: True if send success
             )doc")
         .def("writeTrajectoryPoint",
-             static_cast<bool (EliteDriver::*)(const vector6d_t&, float, bool, float, float)>(
-                 &EliteDriver::writeTrajectoryPoint),
+             static_cast<bool (EliteDriver::*)(const vector6d_t&, float, bool, float, float)>(&EliteDriver::writeTrajectoryPoint),
              py::arg("positions"), py::arg("blend_radius"), py::arg("cartesian"), py::arg("speed"), py::arg("acceleration"),
              R"doc(
                 Writes a trajectory point onto the dedicated socket.
@@ -222,8 +220,10 @@ static void bindEliteDriverClass(py::module_& m) {
                 Returns:
                     bool: True if send success
             )doc")
-        .def("startForceMode", &EliteDriver::startForceMode, py::arg("reference_frame"), py::arg("selection_vector"),
-             py::arg("wrench"), py::arg("mode"), py::arg("limits"),
+        .def("startForceMode",
+             static_cast<bool (EliteDriver::*)(const vector6d_t&, const vector6int32_t&, const vector6d_t&, const ForceMode&,
+                                               const vector6d_t&)>(&EliteDriver::startForceMode),
+             py::arg("reference_frame"), py::arg("selection_vector"), py::arg("wrench"), py::arg("mode"), py::arg("limits"),
              R"doc(
                 This command is used to enable force control mode and the robot will be controlled in the force control mode.
 
@@ -231,6 +231,32 @@ static void bindEliteDriverClass(py::module_& m) {
                     reference_frame (list): A pose vector that defines the force reference frame relative to the base frame.
                         The format is [X,Y,Z,Rx,Ry,Rz], where X, Y, and Z represent position with the unit of m, Rx, Ry, and RZ
                         represent pose with the unit of rad which is defined by standard Euler angles.
+                    selection_vector (list): a 6-dimensional vector consisting of 0 and 1 that defines the compliant axis in the force frame.
+                        1 represents the axis is compliant and 0 represents the axis is non compliant.
+                    wrench (list): The force/torque applied to the environment by the robot.
+                        The robot moves/rotates along the compliant axis to adjust its pose to achieve the target force/torque.
+                        The format is [Fx,Fy,Fz,Mx,My,Mz], where Fx, Fy, and Fz represent the force applied along the
+                        compliant axis with the unit of N, Mx, My, and Mz represent the torque applied about the
+                        compliant axis with the unit of Nm. This value is invalid for the non-compliant axis. Due to the
+                        safety restrictions of joints, the actual applied force/torque is lower than the set one. In the
+                        separate thread, the command get_tcp_force may be used to read the actual force/torque applied to the environment.
+                    mode (ForceMode): The parameter for force control mode.
+                    limits (list): The parameter for the speed limit. The format is [Vx,Vy,Vz,ωx,ωy,ωz],
+                        where Vx, Vy, and Vz represent the maximum speed for TCP along
+                        the compliant axis with the unit of m/s, ωx, ωy, and ωz represent the maximum speed for TCP
+                        about the compliant axis with the unit of rad/s. This parameter is invalid for the non-compliant
+                        axis whose trajectory will be as set before.
+                Returns:
+                    bool: True if send success
+            )doc")
+        .def("startForceMode",
+             static_cast<bool (EliteDriver::*)(const vector6int32_t&, const vector6d_t&, const ForceMode&,
+                                               const vector6d_t&)>(&EliteDriver::startForceMode),
+             py::arg("selection_vector"), py::arg("wrench"), py::arg("mode"), py::arg("limits"),
+             R"doc(
+                This command is used to enable force control mode and the robot will be controlled in the force control mode.
+
+                Args:
                     selection_vector (list): a 6-dimensional vector consisting of 0 and 1 that defines the compliant axis in the force frame.
                         1 represents the axis is compliant and 0 represents the axis is non compliant.
                     wrench (list): The force/torque applied to the environment by the robot.
@@ -298,7 +324,8 @@ static void bindEliteDriverClass(py::module_& m) {
                 Args:
                     cb (Callable[[RobotException], None]): A callback function that takes a RobotException representing the received exception.
             )doc")
-        .def("startToolRs485", &EliteDriver::startToolRs485, py::arg("config"), py::arg("ssh_password"), py::arg("tcp_port") = 54321,
+        .def("startToolRs485", &EliteDriver::startToolRs485, py::arg("config"), py::arg("ssh_password"),
+             py::arg("tcp_port") = 54321,
              R"doc(
                 Start tool RS485 communication.
                 This function will start a socat process on the robot control cabinet, mapping the serial port to the TCP port you specified.
@@ -322,7 +349,8 @@ static void bindEliteDriverClass(py::module_& m) {
                 Returns:
                     bool: True if success
             )doc")
-        .def("startBoardRs485", &EliteDriver::startBoardRs485, py::arg("config"), py::arg("ssh_password"), py::arg("tcp_port") = 54322,
+        .def("startBoardRs485", &EliteDriver::startBoardRs485, py::arg("config"), py::arg("ssh_password"),
+             py::arg("tcp_port") = 54322,
              R"doc(
                 Start board RS485 communication.
                 This function will start a socat process on the robot control cabinet, mapping the serial port to the TCP port you specified.
