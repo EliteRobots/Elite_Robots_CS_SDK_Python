@@ -13,6 +13,7 @@ SDK中提供了与机器人30001端口连接、发送脚本的接口，以及解
 ## 导入
 ```python
 from elite_cs_sdk import PrimaryClientInterface, PrimaryPackage
+from elite_cs_sdk import RobotModeDataPackage, MasterBoardDataPackage
 from elite_cs_sdk import RobotError, RobotRuntimeException
 ```
 
@@ -68,6 +69,97 @@ def sendScript(script: str) -> bool
     - script：待发送的脚本。
 
 - ***返回值***：发送成功返回 true，失败返回 false。
+
+---
+
+### ***上电***
+```python
+def powerOn() -> bool
+```
+- ***功能***
+    通过 primary 端口发送上电指令。
+
+- ***返回值***：成功返回 true，失败返回 false。
+
+---
+
+### ***下电***
+```python
+def powerOff() -> bool
+```
+- ***功能***
+    通过 primary 端口发送下电指令。
+
+- ***返回值***：成功返回 true，失败返回 false。
+
+---
+
+### ***释放抱闸***
+```python
+def brakeRelease() -> bool
+```
+- ***功能***
+    通过 primary 端口发送释放抱闸指令。
+
+- ***返回值***：成功返回 true，失败返回 false。
+
+---
+
+### ***暂停程序***
+```python
+def pauseProgram() -> bool
+```
+- ***功能***
+    通过 primary 端口发送暂停任务指令。
+
+- ***返回值***：成功返回 true，失败返回 false。
+
+---
+
+### ***停止程序***
+```python
+def stopProgram() -> bool
+```
+- ***功能***
+    通过 primary 端口发送停止任务指令。
+
+- ***返回值***：成功返回 true，失败返回 false。
+
+---
+
+### ***解除防护停***
+```python
+def unlockProtectiveStop() -> bool
+```
+- ***功能***
+    通过 primary 端口发送解除防护停指令。
+
+- ***返回值***：成功返回 true，失败返回 false。
+
+---
+
+### ***重启安全系统***
+```python
+def safetySystemRestart() -> bool
+```
+- ***功能***
+    通过 primary 端口发送安全系统重启指令。
+
+- ***返回值***：成功返回 true，失败返回 false。
+
+---
+
+### ***设置速度比例***
+```python
+def setSpeedScaling(scaling: int) -> bool
+```
+- ***功能***
+    通过 primary 端口设置目标速度比例（百分比）。
+
+- ***参数***
+    - scaling：目标速度比例（百分比）。
+
+- ***返回值***：成功返回 true，失败返回 false。
 
 ---
 
@@ -205,3 +297,45 @@ from elite_cs_sdk import KinematicsInfo
 - `dh_d_: list[6]`
 
 - `dh_alpha_: list[6]`
+
+---
+
+# RobotModeDataPackage 类
+
+## 简介
+
+用于解析 Primary 端口中的 RobotModeData 子包。此类继承自 `PrimaryPackage`。
+
+## 接口
+
+```python
+from elite_cs_sdk import RobotModeDataPackage
+```
+
+### 获取解析结果
+```python
+def data() -> RobotModeData
+```
+- ***功能***
+    获取当前解析后的 RobotModeData 快照。
+
+---
+
+# MasterBoardDataPackage 类
+
+## 简介
+
+用于解析 Primary 端口中的 MasterBoardData 子包。此类继承自 `PrimaryPackage`。
+
+## 接口
+
+```python
+from elite_cs_sdk import MasterBoardDataPackage
+```
+
+### 获取解析结果
+```python
+def data() -> MasterBoardData
+```
+- ***功能***
+    获取当前解析后的 MasterBoardData 快照。

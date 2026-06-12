@@ -11,6 +11,7 @@ This interface provides methods for communicating with the robot's primary port 
 ## Import
 ```python
 from elite_cs_sdk import PrimaryClientInterface, PrimaryPackage, KinematicsInfo
+from elite_cs_sdk import RobotModeDataPackage, MasterBoardDataPackage
 from elite_cs_sdk import RobotError, RobotRuntimeException
 ```
 
@@ -57,6 +58,88 @@ Sends an executable script to the robot.
 - ***Parameters***
     - script: The script to be sent.
 - ***Return Value***: Returns true if the sending is successful, and false if failed.
+
+---
+
+### ***Power On***
+```python
+def powerOn() -> bool
+```
+- ***Function***
+Powers on the robot through the primary port.
+- ***Return Value***: Returns true if successful, and false if failed.
+
+---
+
+### ***Power Off***
+```python
+def powerOff() -> bool
+```
+- ***Function***
+Powers off the robot through the primary port.
+- ***Return Value***: Returns true if successful, and false if failed.
+
+---
+
+### ***Brake Release***
+```python
+def brakeRelease() -> bool
+```
+- ***Function***
+Releases robot brakes through the primary port.
+- ***Return Value***: Returns true if successful, and false if failed.
+
+---
+
+### ***Pause Program***
+```python
+def pauseProgram() -> bool
+```
+- ***Function***
+Pauses the running task through the primary port.
+- ***Return Value***: Returns true if successful, and false if failed.
+
+---
+
+### ***Stop Program***
+```python
+def stopProgram() -> bool
+```
+- ***Function***
+Stops the running task through the primary port.
+- ***Return Value***: Returns true if successful, and false if failed.
+
+---
+
+### ***Unlock Protective Stop***
+```python
+def unlockProtectiveStop() -> bool
+```
+- ***Function***
+Unlocks protective stop through the primary port.
+- ***Return Value***: Returns true if successful, and false if failed.
+
+---
+
+### ***Restart Safety System***
+```python
+def safetySystemRestart() -> bool
+```
+- ***Function***
+Restarts the safety system through the primary port.
+- ***Return Value***: Returns true if successful, and false if failed.
+
+---
+
+### ***Set Speed Scaling***
+```python
+def setSpeedScaling(scaling: int) -> bool
+```
+- ***Function***
+Sets target speed scaling percentage through the primary port.
+- ***Parameters***
+    - scaling: Target speed scaling percentage.
+- ***Return Value***: Returns true if successful, and false if failed.
 
 ---
 
@@ -175,3 +258,43 @@ from elite_cs_sdk.primary_client import KinematicsInfo
 - `dh_d_: list[6]`
 
 - `dh_alpha_: list[6]`
+
+---
+
+# RobotModeDataPackage Class
+
+## Introduction
+Used to parse the RobotModeData sub-package from the primary port. This class inherits from `PrimaryPackage`.
+
+## Import
+
+```python
+from elite_cs_sdk import RobotModeDataPackage
+```
+
+### Get Parsed Data
+```python
+def data() -> RobotModeData
+```
+- ***Function***
+Gets the parsed RobotModeData snapshot.
+
+---
+
+# MasterBoardDataPackage Class
+
+## Introduction
+Used to parse the MasterBoardData sub-package from the primary port. This class inherits from `PrimaryPackage`.
+
+## Import
+
+```python
+from elite_cs_sdk import MasterBoardDataPackage
+```
+
+### Get Parsed Data
+```python
+def data() -> MasterBoardData
+```
+- ***Function***
+Gets the parsed MasterBoardData snapshot.

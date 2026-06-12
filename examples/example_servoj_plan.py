@@ -124,31 +124,6 @@ def main():
         sys.exit(1)
     cs.logInfoMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Successfully connected to the RTSI")
 
-    """
-    Dashboard connect and enable robot
-    """
-    dashboard = cs.DashboardClientInterface()
-    # Connect dashboard
-    cs.logInfoMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Connecting to the dashboard...")
-    if not dashboard.connect(ip):
-        cs.logFatalMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Failed to connect to the dashboard.")
-        sys.exit(1)
-    cs.logInfoMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Successfully connected to the dashboard")
-    
-    # Power on
-    cs.logInfoMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Start powering on...")
-    if not dashboard.powerOn():
-        cs.logFatalMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Power-on failed.")
-        sys.exit(1)
-    cs.logInfoMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Power-on failed")
-
-    # Brake release
-    cs.logInfoMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Start releasing brake...")
-    if not dashboard.brakeRelease():
-        cs.logFatalMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Release brake fail")
-        sys.exit(1)
-    cs.logInfoMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Brake released")
-
     config = cs.EliteDriverConfig()
     config.robot_ip = ip
     config.local_ip = local_ip
@@ -159,6 +134,22 @@ def main():
     config.headless_mode = args.use_headless_mode.lower() == "true"
 
     driver = cs.EliteDriver(config)
+    primary = driver.primaryPort()
+
+    # Power on
+    cs.logInfoMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Start powering on...")
+    if not primary.powerOn():
+        cs.logFatalMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Power-on failed.")
+        sys.exit(1)
+    cs.logInfoMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Power-on succeeded")
+
+    # Brake release
+    cs.logInfoMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Start releasing brake...")
+    if not primary.brakeRelease():
+        cs.logFatalMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Release brake fail")
+        sys.exit(1)
+    cs.logInfoMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Brake released")
+
     # Wait 
     time.sleep(1)
 
@@ -168,9 +159,7 @@ def main():
                 cs.logFatalMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Fail to send external control script")
                 sys.exit(1)
     else:
-        if not dashboard.playProgram():
-            cs.logFatalMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Fail to play program")
-            sys.exit(1)
+        print("Please start the External Control task from the robot side.")
 
     cs.logInfoMessage(inspect.currentframe().f_code.co_filename, inspect.currentframe().f_lineno, "Waitting for robot connecting")
     while not driver.isRobotConnected():

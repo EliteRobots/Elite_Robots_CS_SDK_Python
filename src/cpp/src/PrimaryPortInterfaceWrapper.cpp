@@ -34,6 +34,66 @@ void bindPrimaryPortInterface(py::module_& m) {
                     Returns:
                         True if send success
                 )doc")
+                .def("powerOn", &PrimaryPortInterface::powerOn, py::call_guard<py::gil_scoped_release>(),
+                     R"doc(
+                        Power on the robot through the primary port.
+
+                        Returns:
+                        True if success
+                    )doc")
+                .def("powerOff", &PrimaryPortInterface::powerOff, py::call_guard<py::gil_scoped_release>(),
+                     R"doc(
+                        Power off the robot through the primary port.
+
+                        Returns:
+                        True if success
+                    )doc")
+                .def("brakeRelease", &PrimaryPortInterface::brakeRelease, py::call_guard<py::gil_scoped_release>(),
+                     R"doc(
+                        Release robot brakes through the primary port.
+
+                        Returns:
+                        True if success
+                    )doc")
+                .def("pauseProgram", &PrimaryPortInterface::pauseProgram, py::call_guard<py::gil_scoped_release>(),
+                     R"doc(
+                        Pause the running task through the primary port.
+
+                        Returns:
+                        True if success
+                    )doc")
+                .def("stopProgram", &PrimaryPortInterface::stopProgram, py::call_guard<py::gil_scoped_release>(),
+                     R"doc(
+                        Stop the running task through the primary port.
+
+                        Returns:
+                        True if success
+                    )doc")
+                .def("unlockProtectiveStop", &PrimaryPortInterface::unlockProtectiveStop, py::call_guard<py::gil_scoped_release>(),
+                     R"doc(
+                        Unlock protective stop through the primary port.
+
+                        Returns:
+                        True if success
+                    )doc")
+                .def("safetySystemRestart", &PrimaryPortInterface::safetySystemRestart, py::call_guard<py::gil_scoped_release>(),
+                     R"doc(
+                        Restart the safety board through the primary port.
+
+                        Returns:
+                        True if success
+                    )doc")
+                .def("setSpeedScaling", &PrimaryPortInterface::setSpeedScaling, py::arg("scaling"),
+                     py::call_guard<py::gil_scoped_release>(),
+                     R"doc(
+                        Set target speed scaling percentage through the primary port.
+
+                        Args:
+                        scaling (int): Target speed percentage.
+
+                        Returns:
+                        True if success
+                    )doc")
         .def("getPackage", &PrimaryPortInterface::getPackage, py::arg("pkg"), py::arg("timeout_ms"),
              py::call_guard<py::gil_scoped_release>(),
              R"doc(

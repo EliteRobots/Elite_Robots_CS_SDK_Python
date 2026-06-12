@@ -279,6 +279,16 @@ Re-establishes the connection to port 30001 of the robot.
 
 ---
 
+### ***Get PrimaryClientInterface***
+```python
+def primaryPort() -> PrimaryClientInterface
+```
+- ***Function***
+Returns the primary port interface object owned by EliteDriver, which can be used to invoke primary port control APIs directly.
+- ***Return Value***: A `PrimaryClientInterface` object.
+
+---
+
 ### ***Register Robot Exception Callback***
 ```cpp
 def registerRobotExceptionCallback(cb: Callable[[RobotExceptionSharedPtr]])

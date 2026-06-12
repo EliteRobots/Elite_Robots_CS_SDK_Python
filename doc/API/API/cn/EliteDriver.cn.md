@@ -306,27 +306,36 @@ def sendExternalControlScript() -> bool
 ```python
 def getPrimaryPackage(pkg: PrimaryPackage, timeout_ms: int)
 ```
-- ***功能***
-    获取机器人30001的数据包
+ - ***功能***
+    获取机器人 30001 端口的数据包。
 
 - ***参数***
-    - pkg：待获取的数据包（参考[PrimaryPort](./PrimaryPort.cn.md)）
-    
-    - timeout_ms:获取超时时间。
+    - pkg：待获取的数据包（参考：[PrimaryPort](./PrimaryPort.cn.md)）。
+    - timeout_ms：获取超时时间。
 
 - ***返回值***：获取成功返回 true，失败返回 false。
 
 ---
 
-### ***重新连接机器人Primary端口***
+### ***重连到机器人的Primary端口***
 ```python
 def primaryReconnect() -> bool
 ```
-
 - ***功能***
     重新建立连接到机器人的30001端口。
 
 - ***返回值***：成功返回 true，失败返回 false。
+
+---
+
+### ***获取 PrimaryClientInterface 接口***
+```python
+def primaryPort() -> PrimaryClientInterface
+```
+- ***功能***
+    获取 EliteDriver 内部持有的 Primary 端口接口对象，可直接调用 primary 口相关控制接口。
+
+- ***返回值***：`PrimaryClientInterface` 对象。
 
 ---
 
@@ -374,7 +383,7 @@ def endToolRs485(comm: SerialCommunication) -> bool
 
 ---
 
-### ***启用工具RS485通讯***
+### ***启用控制柜RS485通讯***
 ```py
 def startBoardRs485(config: SerialConfig, tcp_port = 54321) -> SerialCommunication
 ```
@@ -390,7 +399,7 @@ def startBoardRs485(config: SerialConfig, tcp_port = 54321) -> SerialCommunicati
 
 ---
 
-### ***停止工具RS485通讯***
+### ***停止控制柜RS485通讯***
 ```py
 def endBoardRs485(comm: SerialCommunication) -> bool
 ```

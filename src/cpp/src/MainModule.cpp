@@ -8,6 +8,7 @@
 #include "KinematicsWrapper.hpp"
 #include "LogWrapper.hpp"
 #include "PrimaryPackageWrapper.hpp"
+#include "PrimaryStatePackage.hpp"
 #include "PrimaryPortInterfaceWrapper.hpp"
 #include "PoseAlgebraWrapper.hpp"
 #include "RemoteUpgradeWrapper.hpp"
@@ -87,6 +88,7 @@ PYBIND11_MODULE(elite_cs_sdk_python, m) {
     bindClassLoader(m);
     bindEliteDriver(m);
     bindPrimaryPackage(m);
+    bindPrimaryStatePackage(m);
     bindRtsiClientInterface(m);
     bindRtsiIOInterface(m);
     bindVersionInfo(m);

@@ -4,7 +4,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='elite-cs-sdk',
-    version='0.11.0',
+    version='0.12.0',
     description='Elite Robots CS Python SDK',
     package_dir={'': 'package'},
     packages=find_packages(where='package'),

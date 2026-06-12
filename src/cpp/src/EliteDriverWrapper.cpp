@@ -289,6 +289,13 @@ static void bindEliteDriverClass(py::module_& m) {
                 Returns:
                     bool : True if success
             )doc")
+        .def("primaryPort", &EliteDriver::primaryPort, py::return_value_policy::reference_internal,
+             R"doc(
+                Get the primary port interface owned by this driver.
+
+                Returns:
+                    PrimaryClientInterface: Primary port interface.
+            )doc")
         .def("registerRobotExceptionCallback", &EliteDriver::registerRobotExceptionCallback, py::arg("cb"),
              R"doc(
                 Registers a callback for robot exceptions.

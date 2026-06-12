@@ -31,28 +31,23 @@ def currentLine():
 class TrajectoryControl:
     def __init__(self, EliteDriverConfig : cs.EliteDriverConfig):
         self.__config = EliteDriverConfig
-        self.__dashboard = cs.DashboardClientInterface()
         self.__driver = cs.EliteDriver(EliteDriverConfig)
+        self.__primary = self.__driver.primaryPort()
 
-        cs.logInfoMessage(currentFile(), currentLine(), "Connecting to the dashboard")
-        if not self.__dashboard.connect(self.__config.robot_ip):
-            cs.logFatalMessage(currentFile(), currentLine(), "Failed to connect to the dashboard.")
-            raise "Failed to connect to the dashboard."
-        cs.logInfoMessage(currentFile(), currentLine(), "Successfully connected to the dashboard")
+        cs.logInfoMessage(currentFile(), currentLine(), "Primary port interface is ready")
     
     def __del__(self):
-        self.__dashboard.disconnect()
         self.__driver.stopControl()
 
     def startControl(self) -> bool:
         cs.logInfoMessage(currentFile(), currentLine(), "Start powering on...")
-        if not self.__dashboard.powerOn():
+        if not self.__primary.powerOn():
             cs.logFatalMessage(currentFile(), currentLine(), "Power-on failed")
             return False
         cs.logInfoMessage(currentFile(), currentLine(), "Power-on succeeded")
 
         cs.logInfoMessage(currentFile(), currentLine(), "Start releasing brake...")
-        if not self.__dashboard.brakeRelease():
+        if not self.__primary.brakeRelease():
             cs.logFatalMessage(currentFile(), currentLine(), "Brake release failed")
             return False
         cs.logInfoMessage(currentFile(), currentLine(), "Brake released")
@@ -63,9 +58,7 @@ class TrajectoryControl:
                     cs.logFatalMessage(currentFile(), currentLine(), "Fail to send external control script")
                     return False
         else:
-            if not self.__dashboard.playProgram():
-                cs.logFatalMessage(currentFile(), currentLine(), "Fail to play program")
-                return False
+            print("Please start the External Control task from the robot side.")
             
         cs.logInfoMessage(currentFile(), currentLine(), "Wait external control script run...")
         while not self.__driver.isRobotConnected():

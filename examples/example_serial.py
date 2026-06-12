@@ -47,31 +47,6 @@ def main():
 
     ip, local_ip = args.ip, args.local_ip
 
-    """
-    Dashboard connect and enable robot
-    """
-    dashboard = cs.DashboardClientInterface()
-    # Connect dashboard
-    cs.logInfoMessage(currentFile(), currentLine(), "Connecting to the dashboard...")
-    if not dashboard.connect(ip):
-        cs.logFatalMessage(currentFile(), currentLine(), "Failed to connect to the dashboard.")
-        sys.exit(1)
-    cs.logInfoMessage(currentFile(), currentLine(), "Successfully connected to the dashboard")
-    
-    # Power on
-    cs.logInfoMessage(currentFile(), currentLine(), "Start powering on...")
-    if not dashboard.powerOn():
-        cs.logFatalMessage(currentFile(), currentLine(), "Power-on failed.")
-        sys.exit(1)
-    cs.logInfoMessage(currentFile(), currentLine(), "Power-on failed")
-
-    # Brake release
-    cs.logInfoMessage(currentFile(), currentLine(), "Start releasing brake...")
-    if not dashboard.brakeRelease():
-        cs.logFatalMessage(currentFile(), currentLine(), "Release brake fail")
-        sys.exit(1)
-    cs.logInfoMessage(currentFile(), currentLine(), "Brake released")
-
     config = cs.EliteDriverConfig()
     config.robot_ip = ip
     config.local_ip = local_ip
@@ -79,6 +54,22 @@ def main():
     config.headless_mode = args.use_headless_mode.lower() == "true"
 
     driver = cs.EliteDriver(config)
+    primary = driver.primaryPort()
+
+    # Power on
+    cs.logInfoMessage(currentFile(), currentLine(), "Start powering on...")
+    if not primary.powerOn():
+        cs.logFatalMessage(currentFile(), currentLine(), "Power-on failed.")
+        sys.exit(1)
+    cs.logInfoMessage(currentFile(), currentLine(), "Power-on succeeded")
+
+    # Brake release
+    cs.logInfoMessage(currentFile(), currentLine(), "Start releasing brake...")
+    if not primary.brakeRelease():
+        cs.logFatalMessage(currentFile(), currentLine(), "Release brake fail")
+        sys.exit(1)
+    cs.logInfoMessage(currentFile(), currentLine(), "Brake released")
+
     # Wait 
     time.sleep(1)
 
@@ -88,9 +79,7 @@ def main():
                 cs.logFatalMessage(currentFile(), currentLine(), "Fail to send external control script")
                 sys.exit(1)
     else:
-        if not dashboard.playProgram():
-            cs.logFatalMessage(currentFile(), currentLine(), "Fail to play program")
-            sys.exit(1)
+        print("Please start the External Control task from the robot side.")
 
     cs.logInfoMessage(currentFile(), currentLine(), "Waitting for robot connecting")
     while not driver.isRobotConnected():
