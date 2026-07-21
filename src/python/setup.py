@@ -11,7 +11,7 @@ class PlatformBdistWheel(bdist_wheel):
 
 setup(
     name='elite-cs-sdk',
-    version='0.12.0',
+    version='1.0.0',
     description='Elite Robots CS Python SDK',
     package_dir={'': 'package'},
     packages=find_packages(where='package'),
