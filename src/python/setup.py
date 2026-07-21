@@ -1,6 +1,13 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2025, Elite Robots.
 from setuptools import setup, find_packages
+from wheel.bdist_wheel import bdist_wheel
+
+
+class PlatformBdistWheel(bdist_wheel):
+    def finalize_options(self):
+        super().finalize_options()
+        self.root_is_pure = False
 
 setup(
     name='elite-cs-sdk',
@@ -14,4 +21,5 @@ setup(
     },
     install_requires=[],
     zip_safe=False,
+    cmdclass={'bdist_wheel': PlatformBdistWheel},
 )
